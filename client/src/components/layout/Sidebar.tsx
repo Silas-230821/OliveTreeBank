@@ -41,6 +41,11 @@ export function Sidebar({ user, isMobileOpen = false, onClose, gamificationEnabl
   const effectiveCollapsed = false;
 
   const handleNavClick = (event: MouseEvent<HTMLAnchorElement>, sectionId?: string) => {
+    if (!sectionId && window.location.pathname === '/') {
+      event.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.history.replaceState(null, '', '/');
+    }
     if (sectionId && window.location.pathname === '/') {
       event.preventDefault();
       document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -222,8 +227,8 @@ export function Sidebar({ user, isMobileOpen = false, onClose, gamificationEnabl
             {!effectiveCollapsed && (
               <div className="olive-student-toolbar">
                 {gamificationEnabled && (
-                  <button className="olive-coin-counter" onClick={(e) => { e.stopPropagation(); navigate('/#shop-section'); }} aria-label={`${user.coins} 滴橄榄油`}>
-                    <CoinIcon /> <strong>{user.coins}</strong><span>滴橄榄油</span>
+                  <button className="olive-coin-counter" onClick={(e) => { e.stopPropagation(); navigate('/#shop-section'); }} aria-label={`${user.coins} 橄榄油`}>
+                    <strong>{user.coins}</strong> <CoinIcon /> <span>橄榄油</span>
                   </button>
                 )}
                 <span className="olive-student-name">{user.displayName}</span>

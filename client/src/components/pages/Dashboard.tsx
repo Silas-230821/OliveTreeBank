@@ -252,8 +252,8 @@ const Dashboard: React.FC<DashboardProps> = ({
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
   }, [hiddenCards, data]);
-  const isVisible = (id: string) => !hiddenCards.has(id);
-  const toggleCard = (id: string) => setHiddenCards(prev => {
+  const isVisible = (_id: string) => true;
+  const _unused = () => setHiddenCards(prev => {
     const next = new Set(prev);
     next.has(id) ? next.delete(id) : next.add(id);
     return next;
@@ -321,7 +321,7 @@ const Dashboard: React.FC<DashboardProps> = ({
     <div className="dashboard-journey" ref={dashboardRef}>
       <aside className="dashboard-timeline" aria-label="页面进度">
         <svg className="timeline-path" viewBox="0 0 24 250" preserveAspectRatio="none" aria-hidden="true"><path d="M12 12V238" /></svg>
-        {[['today-section', '今日概览'], ['quiz-section', '开发橄榄油'], ['shop-section', '心愿商店'], ['space-section', '我的空间'], ['leaderboard-section', '排行榜'], ['calendar-section', '日历'], ['achievements-section', '我的勋章'], ['treehole-section', '心愿树洞']].map(([id, label], index) => (
+        {[['today-section', '今日概览'], ['shop-section', '心愿商店'], ['space-section', '我的空间'], ['leaderboard-section', '排行榜'], ['calendar-section', '日历'], ['achievements-section', '我的勋章'], ['treehole-section', '心愿树洞']].map(([id, label], index) => (
           <a key={id} href={`#${id}`} className={activeSection === index ? 'active' : ''} onClick={(event) => {
             event.preventDefault();
             document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -345,7 +345,7 @@ const Dashboard: React.FC<DashboardProps> = ({
           <RingGauge value={houseHealth} size={130} strokeWidth={11} />
           <div style={{ flex: 1 }}>
           <button onClick={() => setShowCustomize(v => !v)} className="tq-btn tq-btn-secondary"
-            style={{ float: 'right', fontSize: 11, padding: '5px 10px', marginBottom: 6 }}>
+            style={{ display: 'none' }}>
             ⚙ {t('dashboard.customise')}
           </button>
             <div

@@ -587,7 +587,7 @@
     },
     "auth": {
       "welcomeBack": "Bienvenue !",
-      "welcome": "Bienvenue sur TidyQuest",
+      "welcome": "Bienvenue sur Olive Tree Digital Bank",
       "createYourAccount": "Créez votre compte",
       "username": "Nom d'utilisateur",
       "usernamePlaceholder": "Entrez votre nom d'utilisateur",
@@ -622,7 +622,7 @@
       "cleaningHeroDesc": "Termine 50 tâches",
       "choreChampion": "Champion du menage",
       "choreChampionDesc": "Termine 100 tâches",
-      "legend": "Legende TidyQuest",
+      "legend": "Legende Olive Tree Digital Bank",
       "legendDesc": "Termine 250 tâches",
       "unstoppable": "Inarretable !",
       "unstoppableDesc": "Termine 500 tâches",

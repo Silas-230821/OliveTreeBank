@@ -587,7 +587,7 @@
     },
     "auth": {
       "welcomeBack": "Welcome!",
-      "welcome": "Welcome to TidyQuest",
+      "welcome": "Welcome to Olive Tree Digital Bank",
       "createYourAccount": "Create your account",
       "username": "Username",
       "usernamePlaceholder": "Enter your username",
@@ -622,7 +622,7 @@
       "cleaningHeroDesc": "Complete 50 chores",
       "choreChampion": "Chore Champion",
       "choreChampionDesc": "Complete 100 chores",
-      "legend": "TidyQuest Legend",
+      "legend": "Olive Tree Digital Bank Legend",
       "legendDesc": "Complete 250 chores",
       "unstoppable": "Unstoppable!",
       "unstoppableDesc": "Complete 500 chores",

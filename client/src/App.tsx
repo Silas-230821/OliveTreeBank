@@ -167,6 +167,47 @@ function AppContent() {
 
   useEffect(() => {
     document.title = '橄榄树数字银行';
+    let dragged: HTMLElement | null = null;
+    const attachDrag = () => {
+      const grid = document.querySelector<HTMLElement>('.dashboard-grid');
+      if (!grid) return;
+      const cards = Array.from(grid.querySelectorAll<HTMLElement>(':scope > .tq-card:not(.dashboard-hero), :scope > .quiz-dashboard-section'));
+      // 恢复用户保存的卡片顺序
+      try {
+        const savedOrder: string[] = JSON.parse(localStorage.getItem('olive-card-order') || '[]');
+        if (savedOrder.length > 0 && !grid.dataset.restored) {
+          grid.dataset.restored = '1';
+          savedOrder.forEach(key => {
+            const target = cards.find(c => (c.id || c.className) === key);
+            if (target) grid.appendChild(target);
+          });
+        }
+      } catch {}
+
+      cards.forEach((card) => {
+        if (card.dataset.dragBound) return;
+        card.dataset.dragBound = '1';
+        card.draggable = true;
+        card.title = '按住鼠标拖动可与其它卡片交换位置';
+        card.addEventListener('dragstart', () => { dragged = card; card.classList.add('tq-dragging'); });
+        card.addEventListener('dragover', (e) => { e.preventDefault(); if (dragged && dragged !== card) card.classList.add('tq-drag-over'); });
+        card.addEventListener('dragleave', () => card.classList.remove('tq-drag-over'));
+        card.addEventListener('drop', (e) => {
+          e.preventDefault();
+          card.classList.remove('tq-drag-over');
+          if (dragged && dragged !== card && dragged.parentNode === grid) {
+            const draggedNext = dragged.nextSibling === card ? dragged : dragged.nextSibling;
+            grid.insertBefore(dragged, card);
+            grid.insertBefore(card, draggedNext);
+            const newOrder = Array.from(grid.querySelectorAll<HTMLElement>(':scope > .tq-card:not(.dashboard-hero), :scope > .quiz-dashboard-section')).map(c => c.id || c.className);
+            localStorage.setItem('olive-card-order', JSON.stringify(newOrder));
+          }
+        });
+        card.addEventListener('dragend', () => { card.classList.remove('tq-dragging'); dragged = null; });
+      });
+    };
+    const timer = window.setInterval(attachDrag, 800);
+    return () => window.clearInterval(timer);
   }, []);
 
   useEffect(() => {

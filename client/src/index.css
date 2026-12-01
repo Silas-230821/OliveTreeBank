@@ -515,16 +515,16 @@ body {
 .dashboard-timeline a.active { color: #047857; }
 .dashboard-timeline a.active span { background: #047857; border-color: #047857; box-shadow: 0 0 0 5px rgba(16,185,129,.14); }
 .dashboard-content { display: contents; min-width: 0; }
-.dashboard-grid { grid-column: 2; min-width: 0; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-flow: row dense; }
+.dashboard-grid { grid-column: 2; min-width: 0; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px !important; align-items: stretch; }
 .dashboard-grid > :nth-child(3n + 2) { grid-column: span 2; }
 .dashboard-grid > :nth-child(5n) { grid-column: span 1; }
 .dashboard-grid > .dashboard-hero { grid-column: 1 / -1; }
-.quiz-dashboard-section { grid-column: 1 / span 2; grid-row: span 3; display: block; margin: 0; padding: 0; }
-.overview-daily-tasks { grid-column: 3; grid-row: span 1; max-height: 300px; overflow: auto; }
-.overview-completed-tasks { grid-column: 3; grid-row: span 1; max-height: 250px; overflow: auto; }
-.overview-streak-card { grid-column: 4; grid-row: span 1; }
-.overview-mvp-card { grid-column: 4; grid-row: span 1; }
-.overview-recent-activity { grid-column: 4; grid-row: span 2; max-height: 360px; overflow: auto; }
+.quiz-dashboard-section { grid-column: 1 / span 2; grid-row: 2 / span 3; display: flex; flex-direction: column; margin: 0 !important; padding: 0 !important; }
+.overview-daily-tasks { grid-column: 3; grid-row: 2 / span 1; display: flex; flex-direction: column; justify-content: space-between; }
+.overview-completed-tasks { grid-column: 3; grid-row: 3 / span 2; display: flex; flex-direction: column; justify-content: flex-start; }
+.overview-streak-card { grid-column: 4; grid-row: 2 / span 1; }
+.overview-mvp-card { grid-column: 4; grid-row: 3 / span 1; }
+.overview-recent-activity { grid-column: 4; grid-row: 4 / span 1; max-height: 240px; overflow: auto; }
 .dashboard-content > section { margin-top: 20px; scroll-margin-top: 108px; }
 .dashboard-feature-section, .dashboard-right-rail { grid-column: 2; width: 100%; margin-top: 36px; scroll-margin-top: 108px; }
 .dashboard-stream-section { grid-column: 2; width: 100%; box-sizing: border-box; padding: 64px 0; scroll-margin-top: 108px; }
@@ -1089,6 +1089,106 @@ html[data-theme='night'] option {
   .olive-student-name, .olive-grade-tag, .olive-sound-toggle, .olive-language-switcher { display: none; }
   .quiz-feature-card { align-items: flex-start; flex-wrap: wrap; }
   .quiz-feature-card .tq-btn { margin-left: 0; }
-  .main-content { margin-top: 0; padding: 84px 16px 24px !important; }
+  .main-content { margin-top: 0; padding: 68px 16px 20px !important; }
   .hamburger-menu { top: 18px !important; left: auto !important; right: 18px !important; border-color: #BBF7D0 !important; color: #047857 !important; }
+}
+
+
+
+
+/* 1. 隐藏首页冗余日期与右上角重复徽章，大幅上移内容区 */
+.page-header p,
+.page-header-actions {
+  display: none !important;
+}
+.page-header {
+  margin-bottom: 8px !important;
+}
+.page-header h1 {
+  font-size: 20px !important;
+}
+.main-content {
+  margin-top: 84px !important;
+  padding: 10px 28px 24px !important;
+}
+
+/* 2. 紧凑一屏全览布局 + 解除固定坐标限制（拖拽换位绝不弹回！） */
+.dashboard-grid {
+  grid-column: 2;
+  min-width: 0;
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  grid-auto-flow: row dense !important;
+  gap: 12px !important;
+  align-items: stretch !important;
+}
+.dashboard-grid > .dashboard-hero {
+  grid-column: 1 / -1 !important;
+  padding: 14px 20px !important;
+  min-height: auto !important;
+  margin-block: 0 !important;
+}
+.dashboard-grid > .dashboard-hero > div:first-child { flex-shrink: 0 !important; }
+
+/* 解除所有子卡片的死坐标，支持自由拖拽任意调换位置 */
+.quiz-dashboard-section,
+.overview-daily-tasks,
+.overview-completed-tasks,
+.overview-streak-card,
+.overview-mvp-card,
+.overview-recent-activity {
+  grid-column: auto !important;
+  grid-row: auto !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 14px 16px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+}
+.quiz-dashboard-section {
+  grid-row: span 2 !important;
+  padding: 0 !important;
+}
+.quiz-dashboard-section > * {
+  flex: 1 !important;
+  padding: 16px !important;
+}
+.overview-recent-activity { display: none !important; }
+
+@media (max-width: 1100px) {
+  .dashboard-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .overview-recent-activity { grid-column: span 2 !important; }
+}
+@media (max-width: 768px) {
+  .dashboard-grid { grid-template-columns: 1fr !important; }
+  .quiz-dashboard-section, .overview-recent-activity { grid-column: auto !important; grid-row: auto !important; }
+}
+
+/* 3. Q弹悬浮放大 + 点击果冻抖动 + 拖拽视觉反馈 */
+.dashboard-grid > .tq-card:not(.dashboard-hero),
+.dashboard-grid > .quiz-dashboard-section {
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, border-color 0.22s ease !important;
+  cursor: grab;
+}
+.dashboard-grid > .tq-card:not(.dashboard-hero):hover,
+.dashboard-grid > .quiz-dashboard-section:hover {
+  transform: translateY(-3px) scale(1.015);
+  box-shadow: 0 10px 24px rgba(16, 185, 129, 0.14) !important;
+  border-color: #6EE7B7 !important;
+  z-index: 2;
+}
+.dashboard-grid > .tq-card:not(.dashboard-hero):active,
+.dashboard-grid > .quiz-dashboard-section:active {
+  cursor: grabbing;
+  animation: jellyWobble 0.4s ease;
+}
+.tq-dragging { opacity: 0.45; transform: scale(0.96) !important; }
+.tq-drag-over { outline: 2.5px dashed var(--warm-accent) !important; outline-offset: 3px; }
+@keyframes jellyWobble {
+  0% { transform: scale(1, 1); }
+  30% { transform: scale(1.03, 0.97); }
+  50% { transform: scale(0.98, 1.02); }
+  75% { transform: scale(1.01, 0.99); }
+  100% { transform: scale(1, 1); }
 }
